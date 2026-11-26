@@ -1,7 +1,7 @@
 package org.chenile.samples.secservice.bdd;
 
-import cucumber.api.CucumberOptions;
-import cucumber.api.junit.Cucumber;
+import io.cucumber.junit.CucumberOptions;
+import io.cucumber.junit.Cucumber;
 import org.chenile.security.test.BaseSecurityTest;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -19,7 +19,7 @@ import org.springframework.test.context.junit4.SpringRunner;
     plugin = {"pretty"}
 )
 @ActiveProfiles("unittest")
-public  class CukesRestTest {
+public  class CukesRestTest extends BaseSecurityTest {
 
 }
 

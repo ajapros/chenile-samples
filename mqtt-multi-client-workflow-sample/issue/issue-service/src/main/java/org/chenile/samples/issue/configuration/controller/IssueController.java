@@ -8,7 +8,7 @@ import org.chenile.http.annotation.ChenileController;
 import org.chenile.http.annotation.ChenileParamType;
 import org.chenile.http.annotation.InterceptedBy;
 import org.chenile.http.handler.ControllerSupport;
-import org.chenile.mqtt.model.ChenileMqtt;
+import org.chenile.pubsub.model.ChenilePubSub;
 import org.chenile.samples.issue.model.Issue;
 import org.chenile.stm.StateEntity;
 import org.chenile.workflow.dto.StateEntityServiceResponse;
@@ -16,7 +16,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@ChenileMqtt
+@ChenilePubSub
 @ChenileController(value = "issueService", serviceName = "_issueStateEntityService_",
 		healthCheckerName = "issueHealthChecker")
 public class IssueController extends ControllerSupport{

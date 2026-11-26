@@ -20,7 +20,7 @@ public class ResolveIssueAction implements STMTransitionAction<Issue>{
 		if (issue.tasks == null) return;
 		for(Task task: issue.tasks){
 			if (task.stateId.equals(Task.OPENED))
-				throw new ErrorNumException(422,7003,new Object[]{task.id,issue.id});
+				throw new ErrorNumException(422,"7003",new Object[]{task.id,issue.id});
 		}
 		issue.resolveComment = payload.getComment();
 	}

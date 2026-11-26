@@ -56,39 +56,44 @@ query:
       hibernate:
         format_sql: 'true'
         dialect: org.hibernate.dialect.H2Dialect
-  datasource:
-    maximumPoolSize: '10'
-    type: com.zaxxer.hikari.HikariDataSource
-    username: demo
-    password: password
-    minimumIdle: '2'
-    idleTimeout: '5000'
-    jdbcUrl: jdbc:h2:mem:demo;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+  defaultTenantId: default
+  datasources:
+    default:
+      maximumPoolSize: '10'
+      type: com.zaxxer.hikari.HikariDataSource
+      username: demo
+      password: password
+      minimumIdle: '2'
+      idleTimeout: '5000'
+      jdbcUrl: jdbc:h2:mem:demo;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
   mapperFiles: classpath*:com/netscore/pos/query/service/mapper/*.xml
   definitionFiles: classpath*:com/netscore/pos/query/service/mapper/*.json
-mqtt:
-  connection:
-    ServerURIs: tcp://localhost:1883
-    keepAliveInterval: 120000
-    userName: emqx_test
-    password: emqx_test_password
-    cleanStart: true
-    receiveMaximum: 1000
-    automaticReconnect: true
-    session:
-      expiry: 12000
-  will:
-    payload: I am dead
-    qos: 0
-    retained: false
-    topic: willTopic
-
+pubsub:
+  topic:
+    separator: /
   clientID: someClient
-  actionTimeout: 12000
+  mqtt:
+    connection:
+      ServerURIs: tcp://localhost:1883
+      keepAliveInterval: 120000
+      userName: emqx_test
+      password: emqx_test_password
+      cleanStart: true
+      receiveMaximum: 1000
+      automaticReconnect: true
+      session:
+        expiry: 12000
+    will:
+      payload: I am dead
+      qos: 0
+      retained: false
+      topic: willTopic
 
-  publish:
-    actionTimeout: 120
-    qos: 2
-    retain: true
-    topic: /chenile/mqtt
+    actionTimeout: 12000
+
+    publish:
+      actionTimeout: 120
+      qos: 2
+      retain: true
+      topic: /chenile/mqtt
 

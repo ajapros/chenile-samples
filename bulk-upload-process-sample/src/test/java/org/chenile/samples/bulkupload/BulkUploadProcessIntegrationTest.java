@@ -13,6 +13,10 @@ import org.chenile.samples.bulkupload.store.BulkUploadRepository;
 import org.chenile.samples.bulkupload.store.ObjectStore;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.AfterEach;
+import org.chenile.core.context.ContextContainer;
+import org.chenile.orchestrator.process.outbox.OutboxDispatcher;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -29,9 +33,22 @@ import java.util.UUID;
 		"spring.datasource.password=",
 		"spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
 		"bulk-upload.object-store.type=filesystem",
-		"chenile.process.worker.jdbc.run-worker=false"
+		"chenile.process.worker.jdbc.run-worker=false",
+        "chenile.process.outbox.run-dispatcher=false"
 })
 class BulkUploadProcessIntegrationTest {
+    @Autowired OutboxDispatcher dispatcher;
+
+    @BeforeEach
+    void tenant() {
+        ContextContainer.getInstance().setTenant("sample");
+    }
+
+    @AfterEach
+    void clearTenant() {
+        ContextContainer.getInstance().clear();
+    }
+
 	@Autowired BulkUploadBatchService batchService;
 	@Autowired BulkUploadRepository repository;
 	@Autowired ObjectStore objectStore;
@@ -93,7 +110,9 @@ class BulkUploadProcessIntegrationTest {
 
 	private Process drain(String uploadId) {
 		for (int i = 0; i < 40; i++) {
+			dispatcher.poll();
 			runner.processOne();
+			dispatcher.poll();
 			Process process = processManager.retrieve(uploadId).getMutatedEntity();
 			if (Constants.States.PROCESSED.equals(process.getCurrentState().getStateId())
 					|| Constants.States.PROCESSED_WITH_ERRORS.equals(process.getCurrentState().getStateId())) {

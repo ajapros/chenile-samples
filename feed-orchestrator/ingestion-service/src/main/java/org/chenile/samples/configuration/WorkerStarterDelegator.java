@@ -2,6 +2,7 @@ package org.chenile.samples.configuration;
 
 import org.chenile.orchestrator.process.model.Process;
 import org.chenile.orchestrator.process.WorkerStarter;
+import org.chenile.orchestrator.process.model.WorkerDto;
 import org.chenile.orchestrator.process.model.WorkerType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
@@ -14,11 +15,14 @@ public class WorkerStarterDelegator implements WorkerStarter {
     ApplicationContext applicationContext;
 
     @Override
-    public void start(Process process, Map<String, String> execDef, WorkerType workerType) {
+    public void start(WorkerDto worker) {
+        Process process = worker.process;
+        Map<String, String> execDef = worker.execDef;
+        WorkerType workerType = worker.workerType;
         String componentName = process.processType + camelCase(workerType);
         try {
             WorkerStarter workerStarter = (WorkerStarter) applicationContext.getBean(componentName);
-            workerStarter.start(process, execDef,workerType);
+            workerStarter.start(worker);
         }catch(Exception ignore){
             ignore.printStackTrace();
         }

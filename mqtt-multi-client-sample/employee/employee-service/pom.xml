@@ -15,6 +15,14 @@
 	<name>Employee Service Implementations</name>
 
 	<dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-hateoas</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.chenile</groupId>
+            <artifactId>service-registry-service</artifactId>
+        </dependency>
 		<dependency>
 			<groupId>org.chenile.samples.employee</groupId>
 			<artifactId>employee-api</artifactId>

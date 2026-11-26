@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.minio.BucketExistsArgs;
 import io.minio.MakeBucketArgs;
 import io.minio.MinioClient;
-import org.chenile.core.context.ContextContainer;
 import org.chenile.orchestrator.delegate.ProcessManagerClient;
 import org.chenile.orchestrator.process.api.ProcessManager;
 import org.chenile.orchestrator.process.config.reader.ProcessConfigurator;
@@ -24,11 +23,6 @@ public class BulkUploadConfiguration {
 	@Bean
 	ObjectMapper objectMapper() {
 		return new ObjectMapper();
-	}
-
-	@Bean
-	ContextContainer contextContainer() {
-		return ContextContainer.CONTEXT_CONTAINER;
 	}
 
 	@Bean

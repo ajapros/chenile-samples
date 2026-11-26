@@ -1,10 +1,11 @@
 package org.chenile.samples.issue.bdd;
 
 import org.junit.runner.RunWith;
+import org.chenile.mqtt.test.MqttBaseTest;
 import org.springframework.test.context.ActiveProfiles;
 
-import cucumber.api.CucumberOptions;
-import cucumber.api.junit.Cucumber;
+import io.cucumber.junit.CucumberOptions;
+import io.cucumber.junit.Cucumber;
 
 
 @RunWith(Cucumber.class)
@@ -13,6 +14,6 @@ import cucumber.api.junit.Cucumber;
         plugin = {"pretty"}
         )
 @ActiveProfiles("unittest")
-public class CukesRestTest {
+public class CukesRestTest extends MqttBaseTest {
 
 }

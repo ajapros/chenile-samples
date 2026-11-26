@@ -1,6 +1,7 @@
 package org.chenile.bdd.price;
 
-import cucumber.api.java.en.Given;
+import io.cucumber.spring.CucumberContextConfiguration;
+import io.cucumber.java.en.Given;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
@@ -13,6 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
     * This class requires a dummy method to keep Cucumber from erring out. (Cucumber needs at least
     * one step in a steps file)<br/>
 */
+@CucumberContextConfiguration
 @SpringBootTest(classes = SpringTestConfig.class)
 public class CukesSteps {
 	

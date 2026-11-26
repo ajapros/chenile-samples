@@ -33,17 +33,17 @@ public class PriceServiceImpl implements PriceService{
 
     private void validate(Price entity){
         if (entity.variantId == null ) {
-            throw new BadRequestException(1502,"variantId field is required");
+            throw new BadRequestException("1502","variantId field is required");
         }
         if (entity.amount == null){
-            throw new BadRequestException(1503,"amount field is required");
+            throw new BadRequestException("1503","amount field is required");
         }
         if (entity.amount.doubleValue() <= 0){
-            throw new BadRequestException(1501,"amount should be greater than zero");
+            throw new BadRequestException("1501","amount should be greater than zero");
         }
         Price priceEntity = priceRepository.findByVariantId(entity.variantId);
         if (priceEntity != null){
-            throw new BadRequestException(1505,"Price record already exists for variant");
+            throw new BadRequestException("1505","Price record already exists for variant");
         }
     }
 
@@ -51,6 +51,6 @@ public class PriceServiceImpl implements PriceService{
     public Price retrieve(String id) {
         Optional<Price> entity = priceRepository.findById(id);
         if (entity.isPresent()) return entity.get();
-        throw new NotFoundException(1500,"Unable to find price with ID " + id);
+        throw new NotFoundException("1500","Unable to find price with ID " + id);
     }
 }

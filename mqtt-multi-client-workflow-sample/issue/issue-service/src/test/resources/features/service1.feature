@@ -19,7 +19,7 @@ Feature: Tests the Chenile Workflow Service using a REST client with an existing
 	}
 	"""
     Then the REST response contains key "mutatedEntity"
-    And store "$.payload.mutatedEntity.id" from  response to "id"
+    And store "$.payload.mutatedEntity.id" from response to "id"
     And the REST response key "mutatedEntity.currentState.stateId" is "OPENED"
     And the REST response key "mutatedEntity.openedBy" is "USER1"
     And the REST response key "mutatedEntity.description" is "Description"
@@ -62,7 +62,7 @@ Feature: Tests the Chenile Workflow Service using a REST client with an existing
     And the REST response key "mutatedEntity.tasks[0].name" is "investigate"
     And the REST response key "mutatedEntity.tasks[0].id" contains string "task-REQUEST-ID"
     And the REST response key "mutatedEntity.tasks[0].stateId" is "OPENED"
-    And store "$.payload.mutatedEntity.tasks[0].id" from  response to "taskId"
+    And store "$.payload.mutatedEntity.tasks[0].id" from response to "taskId"
 
   Scenario: Resolve the issue with comments
     When I PUT a REST request to URL "/issue/${id}/resolve" with payload

@@ -19,7 +19,7 @@ public class VehicleEntityStore implements EntityStore<Vehicle>{
 	public Vehicle retrieve(String id) {
         Optional<Vehicle> entity = vehicleRepository.findById(id);
         if (entity.isPresent()) return entity.get();
-        throw new NotFoundException(1500,"Unable to find Vehicle with ID " + id);
+        throw new NotFoundException("1500","Unable to find Vehicle with ID " + id);
 	}
 
 }

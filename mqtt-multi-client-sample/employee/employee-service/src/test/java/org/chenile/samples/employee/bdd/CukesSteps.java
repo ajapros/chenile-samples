@@ -1,13 +1,14 @@
 package org.chenile.samples.employee.bdd;
 
+import io.cucumber.spring.CucumberContextConfiguration;
 import org.chenile.mqtt.test.MqttBaseTest;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.test.context.ActiveProfiles;
 import org.chenile.samples.employee.SpringTestConfig;
 
-import cucumber.api.java.en.Given;
+import io.cucumber.java.en.Given;
 
 
 /**
@@ -18,6 +19,7 @@ import cucumber.api.java.en.Given;
  * This class requires a dummy method to keep Cucumber from erring out. (Cucumber needs at least
  * one step in a steps file)<br/>
  */
+@CucumberContextConfiguration
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT,classes = SpringTestConfig.class)
 @AutoConfigureMockMvc
 @ActiveProfiles("unittest")

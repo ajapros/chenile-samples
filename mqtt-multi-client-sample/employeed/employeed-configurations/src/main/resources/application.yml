@@ -55,49 +55,54 @@ query:
       hibernate:
         format_sql: 'true'
         dialect: org.hibernate.dialect.H2Dialect
-  datasource:
-    maximumPoolSize: '10'
-    type: com.zaxxer.hikari.HikariDataSource
-    username: demo
-    password: password
-    minimumIdle: '2'
-    idleTimeout: '5000'
-    jdbcUrl: jdbc:h2:file:/db/demo;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+  defaultTenantId: default
+  datasources:
+    default:
+      maximumPoolSize: '10'
+      type: com.zaxxer.hikari.HikariDataSource
+      username: demo
+      password: password
+      minimumIdle: '2'
+      idleTimeout: '5000'
+      jdbcUrl: jdbc:h2:file:/db/demo;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
   mapperFiles: classpath*:com/netscoretech/pos/query/service/mapper/*.xml
   definitionFiles: classpath*:com/netscoretech/pos/query/service/mapper/*.json
-mqtt:
-  connection:
-    ServerURIs: tcp://emqx:1883
-    keepAliveInterval: 120000
-    userName: emqx_test
-    password: emqx_test_password
-    cleanStart: false
-    receiveMaximum: 1000
-    automaticReconnect: true
-    session:
-      expiry: 12000
-  disconnected:
-    buffer:
-      bufferEnabled: true
-      bufferSize: 100000
-      deleteOldestMessages: true
-  will:
-    payload: I am dead
-    qos: 0
-    retained: false
-    topic: willTopic
-
+pubsub:
+  topic:
+    separator: /
   clientID: cloudMqtt
-  actionTimeout: 12000
-  enabled: true
+  mqtt:
+    connection:
+      ServerURIs: tcp://emqx:1883
+      keepAliveInterval: 120000
+      userName: emqx_test
+      password: emqx_test_password
+      cleanStart: false
+      receiveMaximum: 1000
+      automaticReconnect: true
+      session:
+        expiry: 12000
+    disconnected:
+      buffer:
+        bufferEnabled: true
+        bufferSize: 100000
+        deleteOldestMessages: true
+    will:
+      payload: I am dead
+      qos: 0
+      retained: false
+      topic: willTopic
 
-  publish:
-    actionTimeout: 120
-    qos: 2
-    retain: false
-    base:
-      topic: c/{x-chenile-tenant-id}
-  subscribe:
-    base:
-      topic: c/+
+    actionTimeout: 12000
+    enabled: true
+
+    publish:
+      actionTimeout: 120
+      qos: 2
+      retain: false
+      base:
+        topic: c/{x-chenile-tenant-id}
+    subscribe:
+      base:
+        topic: c/+
 

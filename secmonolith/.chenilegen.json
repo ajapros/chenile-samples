@@ -10,7 +10,7 @@
 "org": "samples",
 "company": "chenile",
 "chenilePackage": "org.chenile",
-"chenileVersion": "1.2.3",
+"chenileVersion": "2.1.36",
 "Monolith": "Secmonolith",
 "service": "secservice",
 "serviceTemplate": "service",

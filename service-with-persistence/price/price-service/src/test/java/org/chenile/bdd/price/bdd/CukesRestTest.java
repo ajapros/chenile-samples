@@ -1,10 +1,11 @@
 package org.chenile.bdd.price.bdd;
 
 import org.junit.runner.RunWith;
+import org.chenile.security.test.BaseSecurityTest;
 import org.springframework.test.context.ActiveProfiles;
 
-import cucumber.api.CucumberOptions;
-import cucumber.api.junit.Cucumber;
+import io.cucumber.junit.CucumberOptions;
+import io.cucumber.junit.Cucumber;
 
 
 @RunWith(Cucumber.class)
@@ -15,6 +16,6 @@ import cucumber.api.junit.Cucumber;
         )
 @ActiveProfiles("unittest")
 
-public class CukesRestTest {
+public class CukesRestTest extends BaseSecurityTest {
 
 }

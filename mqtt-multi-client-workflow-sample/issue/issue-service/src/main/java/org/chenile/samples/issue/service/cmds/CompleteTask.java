@@ -16,7 +16,7 @@ public class CompleteTask implements STMTransitionAction<Issue> {
                              State endState, STMInternalTransitionInvoker<?> stm, Transition transition) throws Exception {
         CompleteTaskPayload payload = (CompleteTaskPayload) transitionParam;
         if (payload.taskId == null){
-            throw new ErrorNumException(400,7000,new Object[] {});
+            throw new ErrorNumException(400,"7000",new Object[] {});
         }
         for (Task task:issue.tasks){
             if (task.id.equals(payload.taskId)){
@@ -24,12 +24,12 @@ public class CompleteTask implements STMTransitionAction<Issue> {
                 return;
             }
         }
-        throw new ErrorNumException(400,7002,new Object[] {payload.taskId, issue.id});
+        throw new ErrorNumException(400,"7002",new Object[] {payload.taskId, issue.id});
     }
 
     private void completeTask(Task task, CompleteTaskPayload payload){
         if (task.stateId.equals(Task.COMPLETED)){
-            throw new ErrorNumException(400,7001,new Object[]{payload.taskId});
+            throw new ErrorNumException(400,"7001",new Object[]{payload.taskId});
         }
         if (payload.getComment() != null){
             task.completedComment = payload.getComment();

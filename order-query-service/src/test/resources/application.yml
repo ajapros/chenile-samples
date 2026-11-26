@@ -53,14 +53,16 @@ query:
       hibernate:
         format_sql: 'true'
         dialect: org.hibernate.dialect.H2Dialect
-  datasource:
-    maximumPoolSize: '10'
-    type: com.zaxxer.hikari.HikariDataSource
-    username: demo
-    password: password
-    minimumIdle: '2'
-    idleTimeout: '5000'
-    jdbcUrl: jdbc:h2:mem:demo;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+  defaultTenantId: default
+  datasources:
+    default:
+      maximumPoolSize: '10'
+      type: com.zaxxer.hikari.HikariDataSource
+      username: demo
+      password: password
+      minimumIdle: '2'
+      idleTimeout: '5000'
+      jdbcUrl: jdbc:h2:mem:demo;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
   mapperFiles: classpath*:org/chenile/samples/query/service/mapper/*.xml
   definitionFiles: classpath*:org/chenile/samples/query/service/mapper/*.json
 

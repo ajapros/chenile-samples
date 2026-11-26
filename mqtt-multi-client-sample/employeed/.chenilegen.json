@@ -10,7 +10,7 @@
 "org": "pos",
 "company": "netscoretech",
 "chenilePackage": "org.chenile",
-"chenileVersion": "1.2.3",
+"chenileVersion": "2.1.36",
 "Monolith": "Employeed",
 "service": "empl",
 "serviceTemplate": "service",

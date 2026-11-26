@@ -4,6 +4,7 @@ import org.chenile.orchestrator.delegate.ProcessManagerClient;
 import org.chenile.orchestrator.process.api.ProcessManager;
 import org.chenile.orchestrator.process.model.Constants;
 import org.chenile.orchestrator.process.model.Process;
+import org.chenile.orchestrator.process.model.ProcessDto;
 import org.chenile.orchestrator.process.model.payload.*;
 
 import java.util.List;
@@ -16,7 +17,7 @@ public class LocalProcessManagerClient implements ProcessManagerClient {
 	}
 
 	@Override
-	public Process start(Process process) {
+	public Process start(ProcessDto process) {
 		return processManager.create(process).getMutatedEntity();
 	}
 

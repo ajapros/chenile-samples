@@ -1,7 +1,7 @@
 package org.chenile.samples.configuration;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.chenile.orchestrator.process.model.Process;
+import org.chenile.orchestrator.process.model.WorkerDto;
 import com.rabbitmq.client.Channel;
 import org.chenile.orchestrator.process.model.WorkerType;
 import org.springframework.amqp.core.Message;
@@ -38,7 +38,7 @@ public class WorkerConsumer {
             Thread.sleep(1000);
              ObjectMapper objectMapper = new ObjectMapper();
 
-            Process process = objectMapper.readValue(message, Process.class);
+            WorkerDto worker = objectMapper.readValue(message, WorkerDto.class);
 
             Map<String,Object> map = rawMessage.getMessageProperties().getHeaders();
 
@@ -55,7 +55,7 @@ public class WorkerConsumer {
             }
 
 
-            workerStarterDelegator.start(process, stringMap, workerType);
+            workerStarterDelegator.start(worker);
             channel.basicAck(rawMessage.getMessageProperties().getDeliveryTag(), false);
 
         } catch (Exception ignored) {}

@@ -2,7 +2,7 @@ package org.chenile.samples.configuration;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.chenile.orchestrator.process.model.Process;
+import org.chenile.orchestrator.process.model.WorkerDto;
 import org.chenile.orchestrator.process.model.WorkerType;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageProperties;
@@ -22,13 +22,13 @@ public class MasterAmqProducer {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    public void sendMessage(Process payload, Map<String,String> headers, WorkerType workerType) throws JsonProcessingException {
+    public void sendMessage(WorkerDto payload) throws JsonProcessingException {
 
         MessageProperties messageProperties = new MessageProperties();
-        if (headers != null) {
-            headers.forEach(messageProperties::setHeader);
+        if (payload.execDef != null) {
+            payload.execDef.forEach(messageProperties::setHeader);
         }
-        messageProperties.setHeader("worker",workerType.name());
+        messageProperties.setHeader("worker", payload.workerType.name());
 
         // Convert body string to byte array
         byte[] bodyBytes = objectMapper.writeValueAsBytes(payload);
