@@ -14,7 +14,8 @@
 				"columnType" : "Number",
 				"likeQuery": false,
 				"filterable": true,
-				"betweenQuery": true
+				"betweenQuery": true,
+				"sortable": true
 			},
 			"order_date" : {
 				"name": "order_date",
@@ -28,7 +29,8 @@
 				"filterable": true,
 				"columnType": "Text",
 				"betweenQuery": false,
-				"containsQuery": true
+				"containsQuery": true,
+				"sortable": true
 			},
 			"unit_cost" : {
 				"name": "unit_cost",
