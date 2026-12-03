@@ -3,7 +3,7 @@
 Examples of [Chenile](https://chenile.org) services, workflows, queries, messaging,
 security, scheduling and process orchestration.
 
-The samples target **Chenile 2.1.36**, including their generation metadata. Sample
+The samples target **Chenile 2.1.37**, including their generation metadata. Sample
 application versions are independent of the framework version. Samples follow
 published framework releases, while framework development can advance separately.
 
@@ -126,8 +126,8 @@ deployments, follow the guide in their sample directory.
 
 ## Upgrade verification
 
-The [2.1.36 verification report](UPGRADE-2.1.36.md) records all **22 build roots**
-covering **86 POMs**, **127 passing tests**, compatibility changes and runtime
+The [2.1.37 verification report](UPGRADE-2.1.37.md) records all **22 build roots**
+covering **86 POMs**, **119 passing tests**, compatibility changes and runtime
 verification limits. The external BDD client was compiled; its separately hosted
-integration scenarios were not run. Those results describe the recorded upgrade
-verification, rather than every possible runtime deployment.
+integration scenarios were not run. Historical results remain in
+[the 2.1.36 report](UPGRADE-2.1.36.md).

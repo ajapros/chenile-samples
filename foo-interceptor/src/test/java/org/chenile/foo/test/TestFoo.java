@@ -71,7 +71,7 @@ public class TestFoo {
 	@Test public void testHealthCheckerOverride() throws Exception {
 		mvc.perform( MockMvcRequestBuilders
             .get("/health-check/testService")
-             .header("chenile-trajectory-id", "xxx")
+             .header("x-chenile-trajectory-id", "xxx")
             .accept(MediaType.APPLICATION_JSON))
         	.andDo(print())
         	.andExpect(status().isOk())
