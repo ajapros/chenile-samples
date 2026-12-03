@@ -35,7 +35,6 @@ public class SalesController {
     @GetMapping("/summary")
     public Map<String, Object> orderSummary(JwtAuthenticationToken authentication) {
         var context = contextHolder.getRequired();
-        TenantAccessPolicy.assertRelayMatchesTenant(context);
         var jwt = authentication.getToken();
         String tenantId = TenantAccessPolicy.effectiveTenant(context);
         return Map.of(
@@ -49,7 +48,6 @@ public class SalesController {
     @GetMapping("/secure-bridge")
     public Map<String, Object> secureBridge() {
         var context = contextHolder.getRequired();
-        TenantAccessPolicy.assertRelayMatchesTenant(context);
         return Map.of(
                 "service", "service-a",
                 "requestContext", context.asMap(),

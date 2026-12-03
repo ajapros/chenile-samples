@@ -32,7 +32,6 @@ public class CustomerController {
     @GetMapping("/portfolio")
     public Map<String, Object> portfolio(JwtAuthenticationToken authentication) {
         var context = contextHolder.getRequired();
-        TenantAccessPolicy.assertRelayMatchesTenant(context);
         var jwt = authentication.getToken();
         String tenantId = TenantAccessPolicy.effectiveTenant(context);
         return Map.of(
@@ -45,7 +44,6 @@ public class CustomerController {
 
     @GetMapping("/context")
     public Map<String, Object> context() {
-        TenantAccessPolicy.assertRelayMatchesTenant(contextHolder.getRequired());
         return Map.of(
                 "service", "service-b",
                 "requestContext", contextHolder.getRequired().asMap());

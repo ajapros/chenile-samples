@@ -3,7 +3,7 @@ package org.chenile.samples.securityauth.serviceb.config;
 import org.chenile.security.auth.framework.audit.ResourceAuditService;
 import org.chenile.security.auth.framework.security.RequestSecurityContextHolder;
 import org.chenile.security.auth.framework.security.ResourceServerAuthenticationManagerFactory;
-import org.chenile.samples.securityauth.serviceb.context.RequestSecurityContextFilter;
+import org.chenile.security.auth.framework.starter.resource.RequestSecurityContextFilter;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -22,11 +22,6 @@ public class SecurityConfig {
     @Bean
     RequestSecurityContextHolder requestSecurityContextHolder() {
         return new RequestSecurityContextHolder();
-    }
-
-    @Bean
-    RequestSecurityContextFilter requestSecurityContextFilter(RequestSecurityContextHolder contextHolder) {
-        return new RequestSecurityContextFilter(contextHolder);
     }
 
     @Bean
